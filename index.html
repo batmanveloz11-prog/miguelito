@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem 1rem 3rem;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 720px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(10px);
+            margin: 0 auto;
+        }
+
+        .paper {
+            background: linear-gradient(135deg, #fff8e1, #fff3e0);
+            padding: 2.5rem;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+            border: 3px solid #ffe0b2;
+        }
+
+        .paper::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            right: 20px;
+            height: 20px;
+            background: linear-gradient(90deg, transparent 0%, #ffe0b2 50%, transparent 100%);
+            border-radius: 50% 50% 0 0;
+            z-index: -1;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .typewriter {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.8;
+            min-height: 160px;
+            margin: 1rem 0 0;
+            border-right: 3px solid #d32f2f;
+            overflow: hidden;
+            padding-right: 1rem;
+        }
+
+        /* Layout: texto izquierda, imagen derecha */
+        .paper-content {
+            display: flex;
+            flex-direction: row;          /* fila: izquierda → derecha */
+            justify-content: space-between;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .text-panel {
+            flex: 1 1 0;                 /* ocupa el espacio disponible */
+            text-align: left;
+            min-width: 0;
+        }
+
+        .image-panel {
+            flex: 0 0 260px;             /* ancho fijo para la imagen */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .paper img {
+            display: block;
+            width: 100%;
+            max-width: 260px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* Flores decorativas */
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            animation: grow 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .flower:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .flower:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .flower:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 2s; }
+        .flower:nth-child(4) { bottom: 10%; right: 10%; animation-delay: 0.5s; }
+
+        @keyframes grow {
+            0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+        }
+
+        /* Corazones flotantes */
+        .hearts {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff6b6b;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0%   { transform: translateY(100vh) rotate(0deg);   opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsivo: apilar en móvil */
+        @media (max-width: 600px) {
+            .container { padding: 1.2rem; }
+            .paper     { padding: 1.5rem; }
+
+            .paper-content {
+                flex-direction: column;   /* apilar verticalmente */
+            }
+
+            .image-panel {
+                flex: 1 1 100%;
+                margin-top: 1.5rem;
+            }
+
+            h1 { font-size: 1.8rem; }
+
+            .typewriter {
+                min-height: 140px;
+                border-right: none;
+                padding-right: 0;
+                border-bottom: 3px solid #d32f2f;
+                padding-bottom: 1rem;
+            }
+
+            .paper img {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+
+    <div class="container">
+        <div class="paper">
+            <div class="flower">🌸</div>
+            <div class="flower">🌺</div>
+            <div class="flower">🌹</div>
+            <div class="flower">🌷</div>
+
+            <div class="paper-content">
+                <!-- TEXTO – columna izquierda -->
+                <div class="text-panel">
+                    <h1>Te amo!! ❤️</h1>
+                    <div class="typewriter" id="typewriter"></div>
+                </div>
+
+                <!-- IMAGEN – columna derecha -->
+                <div class="image-panel">
+                    <img src="img/snoopy.png" alt="Snoopy celebrando" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            "La vida es bella, pero es más bella porque tú estas en ella.",
+            "Contigo, todo es genial y sin ti, nada sería igual para mí.",
+            "Tú eres de verdad especial y eso no se puede negar."
+        ];
+
+        let messageIndex = 0;
+        const typewriter = document.getElementById('typewriter');
+
+        function typeWriter(text, speed = 80) {
+            let i = 0;
+            typewriter.innerHTML = '';
+            const timer = setInterval(() => {
+                typewriter.innerHTML += text.charAt(i);
+                i++;
+                if (i >= text.length) {
+                    clearInterval(timer);
+                    setTimeout(() => {
+                        if (messageIndex < messages.length - 1) {
+                            messageIndex++;
+                            setTimeout(() => typeWriter(messages[messageIndex]), 2000);
+                        }
+                    }, 3000);
+                }
+            }, speed);
+        }
+
+        typeWriter(messages[0]);
+
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '💖';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                    heartsContainer.appendChild(heart);
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 100);
+            }
+        }
+
+        setInterval(() => {
+            if (Math.random() > 0.7) createHearts();
+        }, 3000);
+    </script>
+</body>
+</html>
